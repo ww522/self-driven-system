@@ -1,0 +1,11 @@
+.env*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+dist*/
+components.d.ts
+*.tsbuildinfo
+*.log
+backend/data/

@@ -1,0 +1,343 @@
+/* ============================================================
+   自我驱动系统 · 「行动力驾驶舱」主题
+   深色底 + 琥珀行动色 + 面板式卡片（详见 PRD 4.1）
+   ============================================================ */
+
+:root {
+  /* ---- 驾驶舱配色 ---- */
+  --sd-bg: #0b0e14;            /* 底舱夜色 */
+  --sd-panel: #131722;         /* 面板 */
+  --sd-panel-hi: #1a1f2e;      /* 面板高亮/选中 */
+  --sd-text: #e8eaf0;          /* 主文字 */
+  --sd-text-dim: #8a90a0;      /* 次要文字 */
+  --sd-border: #262c3a;        /* 描边 */
+  --sd-action: #ff9f1c;        /* 行动琥珀 */
+  --sd-action-ink: #14100a;    /* 琥珀上的文字（深棕黑） */
+  --sd-done: #a3e635;          /* 完成青柠 */
+  --sd-cool: #6b7a99;          /* 冷静蓝灰（低优先级） */
+  --sd-alert: #7f3a3a;         /* 暗红（不建议） */
+  --sd-radius: 4px;            /* 硬朗小圆角 */
+  --sd-shadow: 2px 2px 0 0 rgba(0, 0, 0, 0.45);  /* 硬投影 */
+
+  /* ---- 字体 ---- */
+  --sd-font-title: 'Smiley Sans', 'Smiley Sans Oblique', 'Noto Sans SC', sans-serif;
+  --sd-font-body: 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  --sd-font-mono: 'JetBrains Mono', 'Consolas', monospace;
+
+  /* ---- 覆盖 Vant 组件主题 ---- */
+  --van-primary-color: var(--sd-action);
+  --van-background: var(--sd-bg);
+  --van-background-2: var(--sd-panel);
+  --van-text-color: var(--sd-text);
+  --van-text-color-2: var(--sd-text-dim);
+  --van-border-color: var(--sd-border);
+  --van-cell-background: var(--sd-panel);
+  --van-cell-text-color: var(--sd-text);
+  --van-cell-group-background: transparent;
+  --van-field-background: var(--sd-panel);
+  --van-field-input-text-color: var(--sd-text);
+  --van-button-primary-background: var(--sd-action);
+  --van-button-primary-border-color: var(--sd-action);
+  --van-button-primary-color: var(--sd-action-ink);
+  --van-dialog-background: var(--sd-panel);
+  --van-toast-background: rgba(19, 23, 34, 0.96);
+  --van-tabbar-background: var(--sd-panel);
+  --van-tabbar-item-text-color: var(--sd-text-dim);
+  --van-tabbar-item-active-color: var(--sd-action);
+  --van-tag-background: transparent;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--sd-bg);
+  color: var(--sd-text);
+  font-family: var(--sd-font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+}
+
+/* 移动优先：最大内容宽度 480px，两侧留夜色 */
+.sd-shell {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  padding: 16px 16px calc(72px + env(safe-area-inset-bottom));
+  position: relative;
+}
+
+/* ---- 标题排版 ---- */
+.sd-title {
+  font-family: var(--sd-font-title);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.sd-mono {
+  font-family: var(--sd-font-mono);
+  font-feature-settings: 'tnum' 1;
+}
+
+/* ---- 面板（替代软阴影卡片） ---- */
+.sd-panel {
+  background: var(--sd-panel);
+  border: 1px solid var(--sd-border);
+  border-radius: var(--sd-radius);
+  box-shadow: var(--sd-shadow);
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.sd-panel--lit {
+  background: var(--sd-panel-hi);
+}
+
+/* ---- 状态灯（方形小灯） ---- */
+.sd-light {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 1px;
+  flex: none;
+}
+
+.sd-light--high { background: var(--sd-action); }
+.sd-light--mid { background: var(--sd-done); }
+.sd-light--low { background: var(--sd-cool); }
+
+/* ---- 扳机按钮 ---- */
+.sd-trigger {
+  display: block;
+  width: 100%;
+  height: 48px;
+  border: none;
+  border-radius: var(--sd-radius);
+  background: var(--sd-action);
+  color: var(--sd-action-ink);
+  font-family: var(--sd-font-title);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 3px 0 0 #b06d0f;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, opacity 0.2s;
+  user-select: none;
+}
+
+.sd-trigger:active {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 0 #b06d0f;
+}
+
+.sd-trigger:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* 次级按钮：描边面板式 */
+.sd-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--sd-border);
+  border-radius: var(--sd-radius);
+  background: transparent;
+  color: var(--sd-text-dim);
+  font-size: 13px;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+
+.sd-ghost:hover { color: var(--sd-text); border-color: var(--sd-cool); }
+
+/* ---- 扳机线（建议卡片） ---- */
+.sd-trigger-line {
+  position: absolute;
+  left: -1px;
+  top: 12px;
+  bottom: 12px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--sd-action);
+}
+
+.sd-trigger-line--alt {
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--sd-cool) 0 4px,
+    transparent 4px 8px
+  );
+}
+
+/* ---- 输入框（提问框） ---- */
+.sd-ask {
+  position: relative;
+}
+
+.sd-ask input {
+  width: 100%;
+  height: 52px;
+  padding: 0 52px 0 14px;
+  background: var(--sd-panel);
+  border: 1px solid var(--sd-border);
+  border-radius: var(--sd-radius);
+  color: var(--sd-text);
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.sd-ask input:focus {
+  border-color: var(--sd-action);
+}
+
+.sd-ask input::placeholder {
+  color: var(--sd-text-dim);
+}
+
+.sd-ask__go {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 3px;
+  background: var(--sd-action);
+  color: var(--sd-action-ink);
+  font-size: 18px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: filter 0.15s;
+}
+
+.sd-ask__go:active { filter: brightness(1.15); }
+.sd-ask__go:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ---- 拨杆选择器（此刻状态） ---- */
+.sd-lever {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 6px;
+}
+
+.sd-lever__item {
+  height: 40px;
+  border: 1px solid var(--sd-border);
+  border-radius: 3px;
+  background: var(--sd-panel);
+  color: var(--sd-text-dim);
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.15s;
+  user-select: none;
+}
+
+.sd-lever__item--on {
+  background: var(--sd-panel-hi);
+  border-color: var(--sd-action);
+  color: var(--sd-action);
+  box-shadow: inset 0 0 0 1px var(--sd-action);
+}
+
+/* ---- 完成打勾 ---- */
+.sd-check {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--sd-border);
+  border-radius: 3px;
+  color: transparent;
+  cursor: pointer;
+  transition: all 0.15s;
+  background: transparent;
+  flex: none;
+}
+
+.sd-check--on {
+  background: var(--sd-done);
+  border-color: var(--sd-done);
+  color: #101410;
+}
+
+/* ---- 动效：面板逐块点亮（仪表盘自检） ---- */
+@keyframes sd-boot {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.sd-boot {
+  animation: sd-boot 0.35s ease both;
+}
+
+/* 主建议高亮脉冲 */
+@keyframes sd-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 159, 28, 0.55); }
+  70% { box-shadow: 0 0 0 8px rgba(255, 159, 28, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 159, 28, 0); }
+}
+
+.sd-pulse { animation: sd-pulse 0.8s ease 1; }
+
+/* 完成数跳变 */
+@keyframes sd-tick {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+
+.sd-tick { animation: sd-tick 0.3s ease 1; }
+
+/* 加载态「点火」闪烁 */
+@keyframes sd-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.sd-blink { animation: sd-blink 1s ease infinite; }
+
+/* ---- 文本工具类 ---- */
+.sd-dim { color: var(--sd-text-dim); }
+.sd-action-c { color: var(--sd-action); }
+.sd-done-c { color: var(--sd-done); }
+.sd-alert-c { color: var(--sd-alert); }
+.sd-xs { font-size: 12px; }
+.sd-sm { font-size: 13px; }
+.sd-lg { font-size: 18px; }
+.sd-tag {
+  display: inline-block;
+  padding: 1px 8px;
+  border: 1px solid var(--sd-border);
+  border-radius: 2px;
+  font-size: 11px;
+  color: var(--sd-text-dim);
+  font-family: var(--sd-font-mono);
+}
